@@ -13,7 +13,7 @@ COPY . .
 # Build the application
 RUN mvn -B --no-transfer-progress -f promcode-lyo-server/pom.xml -DskipTests clean package -am
 
-FROM docker.io/library/jetty:12-jdk25
+FROM docker.io/library/jetty:12.1-jdk25-eclipse-temurin
 
 # Add metadata
 LABEL org.opencontainers.image.title="PROMCODE Server"
@@ -26,6 +26,6 @@ LABEL org.opencontainers.image.licenses="EPL-2.0"
 
 COPY --from=build /src/promcode-lyo-server/target/*.war /var/lib/jetty/webapps/ROOT.war
 
-RUN java -jar "$JETTY_HOME/start.jar" --add-modules=ee9-deploy,ee9-jsp,ee9-jstl
+RUN java -jar "$JETTY_HOME/start.jar" --add-modules=ee10-deploy,ee10-jsp,ee10-jstl
 
 EXPOSE 8080
