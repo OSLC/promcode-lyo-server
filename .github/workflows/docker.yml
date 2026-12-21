@@ -42,6 +42,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check build trigger
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "🔄 This is a scheduled weekly rebuild to update base images"
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            echo "🚀 This is a release build"
+          else
+            echo "📦 This is a regular build triggered by push"
+          fi
+
       - name: Log in to Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
