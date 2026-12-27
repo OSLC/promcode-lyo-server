@@ -61,21 +61,19 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><c:out value="<%= aProject.toString() %>"/></title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
     <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 </head>
 
 <body>
 
 <!-- Begin page content -->
-<div>
+<main class="container">
     <% Method method = null; %>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getDescription"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -96,7 +94,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getIdentifier"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN). Persistent identifiers should be provided as HTTP URIs."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -117,7 +115,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getSource"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -138,7 +136,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getTitle"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A name given to the resource."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -159,7 +157,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getActualEndDate"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="actualEndDate"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -180,7 +178,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getActualStartDate"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="actualStartDate"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -201,7 +199,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getMetricOfScopeItemSize"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="metricOfScopeItemSize"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -230,7 +228,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getPlannedEndDate"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="plannedEndDate"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -251,7 +249,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getPlannedStartDate"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="plannedStartDate"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -272,7 +270,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Project.class.getMethod("getUnitOfScopeItemSize"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="unitOfScopeItemSize"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -301,33 +299,31 @@
         
         </dd>
     </dl>
-</div>
 <%
 Map<QName, Object> extendedProperties = aProject.getExtendedProperties();
 if (!extendedProperties.isEmpty()) {
 %>
-    <div>
     <%
-    for (Map.Entry<QName, Object> entry : extendedProperties.entrySet()) 
+    for (Map.Entry<QName, Object> entry : extendedProperties.entrySet())
     {
         QName key = entry.getKey();
         Object value = entry.getValue();
         String extendedPropertyUri = key.getNamespaceURI() + key.getLocalPart();
     %>
-    <dl class="row">
+    <dl>
         <% if (isSafeHref(extendedPropertyUri)) { %>
-        <dt class="col-sm-2 text-end"><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
+        <dt><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
         <% } else { %>
-        <dt class="col-sm-2 text-end"><c:out value="<%=key.getLocalPart()%>"/></dt>
+        <dt><c:out value="<%=key.getLocalPart()%>"/></dt>
         <% } %>
-        <dd class="col-sm-9"><c:out value="<%= value %>"/></dd>
+        <dd><c:out value="<%= value %>"/></dd>
     </dl>
     <%
     }
     %>
-    </div>
 <%
 }
 %>
+</main>
 </body>
 </html>
