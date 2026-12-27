@@ -61,14 +61,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title><c:out value="<%= aArtifact.toString() %>"/></title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
   <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 
   <script src="<c:url value="/static/js/ui-preview-helper.js"/>"></script>
@@ -80,31 +77,30 @@
 </head>
 
 <body>
-<!-- Fixed navbar -->
-  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light">
-    <div class="container">
-      <a class="navbar-brand" href="<c:url value="/"/>"><%= application.getServletContextName() %></a>
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
-        <li class="nav-item"><a class="nav-link" href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
-      </ul>
-    </div>
+  <nav class="container">
+    <ul>
+      <li><a href="<c:url value="/"/>" class="contrast"><strong><%= application.getServletContextName() %></strong></a></li>
+    </ul>
+    <ul>
+      <li><a href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
+      <li><a href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
+    </ul>
   </nav>
 <!-- Begin page content -->
-<div class="container">
-    <div class="page-header">
+<main class="container">
+    <header>
         <h1>Artifact: <c:out value="<%= aArtifact.toString() %>"/></h1>
         <%
         URI shapeUri = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path(OslcConstants.PATH_RESOURCE_SHAPES).path(Oslc_promcodeDomainConstants.ARTIFACT_PATH).build();
-        Collection<URI> types = aArtifact.getTypes();   
+        Collection<URI> types = aArtifact.getTypes();
         %>
-        <p class="lead">Resource URI:&nbsp;
+        <p>Resource URI:&nbsp;
         <jsp:include page="/org/oasis/oslc/promcode/server/artifacttohtml.jsp"></jsp:include>
         </p>
-        <p class="lead">Shape:&nbsp;
+        <p>Shape:&nbsp;
         <a href="<c:out value="<%=shapeUri%>"/>"><c:out value="<%=shapeUri%>"/></a>
         </p>
-        <p class="lead">rdf:type(s):</p>
+        <p>rdf:type(s):</p>
         <ul>
         <%for (URI type : aArtifact.getTypes()) {%>
         <% if (isSafeHref(type)) { %>
@@ -114,18 +110,18 @@
         <% } %>
         <%}%>
         </ul>
-    </div>
+    </header>
         <h2>Properties</h2>
         <div>
           <% Method method = null; %>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getIsPartOf"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="This property is intended to be used with non-literal values. This property is an inverse property of Has Part."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="This property is intended to be used with non-literal values. This property is an inverse property of Has Part."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if ((aArtifact.getIsPartOf() == null) || (aArtifact.getIsPartOf().getValue() == null)) {
                 out.write("<em>null</em>");
@@ -141,14 +137,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getProducedFor"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="producedFor"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="producedFor"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <ul>
             <%
             Iterator<String> producedForItr = aArtifact.getProducedFor().iterator();
@@ -162,14 +158,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getTargets"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="targets"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="targets"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <ul>
             <%
             for(Link next : aArtifact.getTargets()) {
@@ -191,14 +187,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getDescription"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aArtifact.getDescription() == null) {
                 out.write("<em>null</em>");
@@ -212,14 +208,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getIdentifier"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN). Persistent identifiers should be provided as HTTP URIs."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN). Persistent identifiers should be provided as HTTP URIs."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aArtifact.getIdentifier() == null) {
                 out.write("<em>null</em>");
@@ -233,14 +229,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getSource"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aArtifact.getSource() == null) {
                 out.write("<em>null</em>");
@@ -254,14 +250,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getTitle"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A name given to the resource."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A name given to the resource."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aArtifact.getTitle() == null) {
                 out.write("<em>null</em>");
@@ -275,14 +271,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = Artifact.class.getMethod("getSequenceNumber"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="sequenceNumber"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="sequenceNumber"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aArtifact.getSequenceNumber() == null) {
                 out.write("<em>null</em>");
@@ -304,19 +300,19 @@
             <h3>Extended Properties</h3>
             <div>
             <%
-            for (Map.Entry<QName, Object> entry : extendedProperties.entrySet()) 
+            for (Map.Entry<QName, Object> entry : extendedProperties.entrySet())
             {
                 QName key = entry.getKey();
                 Object value = entry.getValue();
                 String extendedPropertyUri = key.getNamespaceURI() + key.getLocalPart();
             %>
-            <dl class="row">
+            <dl>
                 <% if (isSafeHref(extendedPropertyUri)) { %>
-                <dt class="col-sm-2 text-end"><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
+                <dt><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
                 <% } else { %>
-                <dt class="col-sm-2 text-end"><c:out value="<%=key.getLocalPart()%>"/></dt>
+                <dt><c:out value="<%=key.getLocalPart()%>"/></dt>
                 <% } %>
-                <dd class="col-sm-9"><c:out value="<%= value %>"/></dd>
+                <dd><c:out value="<%= value %>"/></dd>
             </dl>
             <%
             }
@@ -325,13 +321,11 @@
         <%
         }
         %>
-</div>
-  <footer class="footer">
-    <div class="container">
-      <p class="text-muted">
+</main>
+  <footer>
+      <small>
         OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
-      </p>
-    </div>
+      </small>
   </footer>
 </body>
 </html>
