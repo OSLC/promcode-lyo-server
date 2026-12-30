@@ -1,7 +1,16 @@
 # Contributing — OSLC PROMCODE Server
 
-Contributions are welcome, ensure the latest SNAPSHOT dependencies of Lyo and 
-Lyo Designer are used for modelling, development, generation, and testing.
+Contributions are welcome. Modelling, development, generation, and testing use the
+tagged Lyo release channel: this repository sets a tagged Lyo version via `version.lyo`
+in `promcode-lyo-server/pom.xml` and `lyoVersion` in
+`promcode-lyo-server-model/toolchainModel.xml`. Keep both in sync when the Lyo
+version changes.
+
+For testing against unreleased Lyo changes, the manual "Acceptance test (Lyo HEAD)"
+workflow (`.github/workflows/maven-acceptance-manual.yml`) is the optional fallback.
+It runs on `workflow_dispatch`, builds the selected Lyo branch from source, and
+overrides `version.lyo` with the detected Lyo version (for example a SNAPSHOT) for
+the project build. It is not the default development channel.
 
 ## Modelling changes
 
